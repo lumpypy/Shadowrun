@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>HAckErs NAmE // TealOS GOD.Void.Droid</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #121212; color: #e0e0e0; margin: 20px; }
+    h1 { color: #00ebd6; text-transform: none; margin-bottom: 2px; font-size: 1.8em; letter-spacing: 1px; }
+    .subtitle { color: #009688; font-size: 0.9em; font-weight: bold; margin-bottom: 20px; letter-spacing: 2px; }
+    h2, h3 { color: #00ebd6; text-transform: uppercase; margin-bottom: 10px; margin-top: 0; display: inline-block; }
+    .container { display: flex; flex-wrap: wrap; gap: 15px; }
+    .card { background-color: #1a1e21; border: 1px solid #005f73; border-radius: 8px; padding: 15px; flex: 1; min-width: 280px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+    
+    details.card { cursor: pointer; }
+    details.card summary { outline: none; font-size: 1.15em; font-weight: bold; color: #00ebd6; text-transform: uppercase; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.card summary::after { content: "▼"; font-size: 0.8em; color: #00ebd6; transition: transform 0.2s; }
+    details.card[open] summary::after { transform: rotate(180deg); }
+    details.card summary::-webkit-details-marker { display: none; }
+    .details-content { margin-top: 12px; border-top: 1px solid #005f73; padding-top: 10px; }
+
+    label { display: block; margin-top: 6px; font-weight: bold; color: #7cc2c0; font-size: 0.85em; }
+    input[type="number"], select, input[type="text"] { background-color: #102327; color: #00ebd6; border: 1px solid #005f73; border-radius: 4px; padding: 6px; width: 100%; box-sizing: border-box; font-weight: bold; font-size: 0.95em; }
+    input[type="checkbox"] { transform: scale(1.1); margin-right: 6px; }
+    .checkbox-label { display: flex; align-items: center; cursor: pointer; color: #e0e0e0; margin-top: 4px; font-size: 0.82em; }
+    
+    .attr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .attr-box { background: #102327; padding: 6px; border-radius: 6px; border: 1px solid #005f73; text-align: center; }
+    .attr-box span { font-size: 0.75em; color: #00ebd6; font-weight: bold; display: block; }
+    
+    .program-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px; }
+    .drug-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px; }
+    
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #004d5a; padding: 8px 10px; text-align: left; }
+    th { background-color: #002b36; color: #00ebd6; }
+    tr:nth-child(even) { background-color: #142125; }
+    tr:hover { background-color: #1c2e33; }
+    
+    .pool-highlight { font-weight: bold; color: #00ebd6; font-size: 1.1em; }
+    .limit-highlight { color: #ff0055; font-weight: bold; }
+    
+    .deck-select-header { background-color: #0d272c; border: 1px solid #009688; border-radius: 4px; padding: 8px; margin-bottom: 12px; }
+    .deck-select-header select { font-size: 1em; color: #00ebd6; background-color: #0a181b; }
+    .deck-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .deck-box { background: #102327; padding: 6px; border-radius: 6px; border: 1px solid #005f73; }
+    
+    .custom-combo-box { background: #00232d; border: 2px solid #00ebd6; padding: 15px; border-radius: 8px; margin-top: 15px; }
+    .workflow-box { background: #1c1a2d; border: 2px solid #9932cc; padding: 15px; border-radius: 8px; margin-top: 15px; }
+    
+    .row-6-9 { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+    .init-box { background: #0b2126; border: 2px solid #00ebd6; padding: 12px; border-radius: 8px; flex: 1.2; min-width: 220px; }
+    .edge-box { background: #0b2126; border: 2px solid #00ebd6; padding: 12px; border-radius: 8px; flex: 0.9; min-width: 170px; }
+    .os-box { background: #2b1d1d; border: 2px solid #ff5500; padding: 12px; border-radius: 8px; flex: 0.9; min-width: 180px; }
+    .damage-box { background: #2b1a20; border: 2px solid #ff0055; padding: 12px; border-radius: 8px; flex: 1.4; min-width: 280px; }
+
+    .init-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
+    .init-card { background: #0e1c20; padding: 6px; border-radius: 6px; border: 1px solid #009688; text-align: center; }
+    .init-card header { font-size: 0.7em; color: #aaa; text-transform: uppercase; }
+    .init-card div { font-size: 1em; font-weight: bold; color: #00ebd6; margin-top: 2px; }
+    .workflow-step { background-color: #18222d; border-left: 4px solid #9932cc; padding: 10px 14px; margin-bottom: 8px; border-radius: 0 6px 6px 0; }
+
+    .action-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 15px; }
+    .action-card { background: #181818; border-radius: 8px; padding: 14px; transition: transform 0.2s, box-shadow 0.2s; }
+    .action-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    
+    .action-card-limit-S { border: 2px solid #00ebd6; }
+    .action-card-limit-D { border: 2px solid #00bfff; }
+    .action-card-limit-A { border: 2px solid #ff5500; }
+    .action-card-limit-F { border: 2px solid #ffff8f; }
+
+    .action-card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 8px; margin-bottom: 10px; }
+    .action-card-title { font-weight: bold; color: #ffffff; font-size: 1.05em; }
+    
+    .badge { font-size: 0.85em; padding: 4px 8px; border-radius: 5px; font-weight: bold; text-transform: uppercase; margin-left: 4px; display: inline-block; }
+    .limit-badge-S { background-color: #00373d; color: #00ebd6; border: 1px solid #00ebd6; }
+    .limit-badge-D { background-color: #003d52; color: #00bfff; border: 1px solid #00bfff; }
+    .limit-badge-A { background-color: #4a1500; color: #ff5500; border: 1px solid #ff5500; }
+    .limit-badge-F { background-color: #3b3b00; color: #ffff8f; border: 1px solid #ffff8f; }
+
+    .badge-complex { background-color: #ff0055; color: white; }
+    .badge-simple { background-color: #00bfff; color: black; }
+    .badge-var { background-color: #9932cc; color: white; }
+    .badge-illegal { background-color: #ff5500; color: black; font-weight: bold; }
+    
+    .action-card-body { font-size: 0.88em; color: #ccc; line-height: 1.45; }
+    .action-card-probe { margin-top: 10px; font-size: 0.83em; background: #0f2125; padding: 6px 8px; border-radius: 4px; border-left: 4px solid #00ebd6; }
+    .filter-btn { background: #102327; color: #aaa; border: 1px solid #005f73; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8em; margin-right: 4px; }
+    .filter-btn.active { background: #00ebd6; color: black; font-weight: bold; border-color: #00ebd6; }
+
+    .counter-controls { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .ctrl-btn { background: #102327; color: #00ebd6; border: 1px solid #00ebd6; padding: 4px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.85em; }
+    .ctrl-btn:hover { background: #00ebd6; color: black; }
+    .os-add-btn { background: #4a1500; color: #ff5500; border: 1px solid #ff5500; padding: 4px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.8em; }
+    .os-add-btn:hover { background: #ff5500; color: white; }
+    .counter-display { font-size: 1.4em; font-weight: bold; padding: 2px 10px; border-radius: 6px; border: 2px solid #005f73; background: #121212; text-align: center; }
+
+    .cm-grid { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
+    .cm-box { width: 18px; height: 18px; border: 1px solid #666; background: #222; border-radius: 3px; cursor: pointer; text-align: center; line-height: 18px; font-size: 0.65em; font-weight: bold; color: #fff; }
+    .cm-box.filled { background: #ff0055; border-color: #ff0055; color: white; }
+    .cm-box.overflow { background: #990033; border-color: #ff0000; color: #ff9999; }
+    .cm-box.device { background: #004d5a; border-color: #00ebd6; }
+    .cm-box.device-filled { background: #ffaa00; border-color: #ffaa00; color: black; }
+    .btn-set-default { background: #00232d; color: #00ebd6; border: 1px solid #00ebd6; border-radius: 4px; padding: 4px 8px; font-size: 0.75em; cursor: pointer; margin-top: 6px; }
+    .btn-set-default:hover { background: #00ebd6; color: black; }
+    
+    .running-silent-active { background-color: #0f252a !important; border: 1px solid #00ebd6 !important; }
+    .prog-section-title { color: #00ebd6; font-size: 0.85em; font-weight: bold; text-transform: uppercase; margin-top: 10px; margin-bottom: 4px; border-bottom: 1px solid #005f73; padding-bottom: 2px; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+
+  <h1>HAckErs NAmE // TealOS GOD.Void.Droid</h1>
+  <div class="subtitle">// Reconfiguring the Main Deflector Dish</div>
+
+  <div class="card" style="margin-bottom: 15px;">
+    <h2>1. Basis-Attribute (Anpassbar)</h2>
+    <div class="attr-grid">
+      <div class="attr-box"><span>Logik (LOG)</span><input type="number" id="baseLOG" value="7" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Intuition (INT)</span><input type="number" id="baseINT" value="6" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Charisma (CHA)</span><input type="number" id="baseCHA" value="5" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Geschickl. (GES)</span><input type="number" id="baseGES" value="5" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Reaktion (REA)</span><input type="number" id="baseREA" value="2" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Willenskraft (WIL)</span><input type="number" id="baseWIL" value="5" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Konstitution (KON)</span><input type="number" id="baseKON" value="2" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Stärke (STR)</span><input type="number" id="baseSTR" value="2" min="1" max="15" onchange="updateAll()"></div>
+      <div class="attr-box"><span>Edge (EDG)</span><input type="number" id="baseEDG" value="3" min="0" max="8" onchange="updateAll()"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card" style="flex:2; min-width:340px;">
+      <h2>2. Drogen & Gear</h2>
+      <div class="prog-section-title">🛡️ Ausrüstung & Wearables</div>
+      <div class="drug-grid">
+        <label class="checkbox-label"><input type="checkbox" id="tailoredPheromones" checked onchange="updateAll()"> Maßgeschneiderte Pheromone (+1 W CHA / +1 Limit)</label>
+        <label class="checkbox-label"><input type="checkbox" id="berwickSuit" checked onchange="updateAll()"> Berwick Anzug (+1 Soziales Limit)</label>
+        <label class="checkbox-label"><input type="checkbox" id="ballisticMask" onchange="updateAll()"> Ballistische Maske (+1 Soz. Limit Einschüchtern)</label>
+        <label class="checkbox-label"><input type="checkbox" id="smartlink" checked onchange="updateAll()"> Cyberaugen Smartlink (+2 W Fernkampf)</label>
+      </div>
+
+      <div class="prog-section-title">🧪 Stimulanzien, Nootropika & Kampfdrogen</div>
+      <div class="drug-grid">
+        <label class="checkbox-label"><input type="checkbox" id="psyche" onchange="updateAll()"> Psyche (+1 LOG, +1 INT)</label>
+        <label class="checkbox-label"><input type="checkbox" id="overdrive" onchange="updateAll()"> Overdrive (+1 REA, +1 Logik-Skills)</label>
+        <label class="checkbox-label"><input type="checkbox" id="novacoke" onchange="updateAll()"> Novacoke (+1 CHA, +1 GES, +1 REA)</label>
+        <label class="checkbox-label"><input type="checkbox" id="cram" onchange="updateAll()"> Cram (+1 REA, +1W6 Init)</label>
+        <label class="checkbox-label"><input type="checkbox" id="betameth" onchange="updateAll()"> Betameth (+1 LOG, +1 WIL)</label>
+        <label class="checkbox-label"><input type="checkbox" id="ex" onchange="updateAll()"> eX (+1 INT, +1 WIL)</label>
+        <label class="checkbox-label"><input type="checkbox" id="push" onchange="updateAll()"> Push (+1 INT, +1 CHA)</label>
+        <label class="checkbox-label"><input type="checkbox" id="redMescaline" onchange="updateAll()"> Red Mescaline (+1 WIL, +1 INT)</label>
+        <label class="checkbox-label"><input type="checkbox" id="zen" onchange="updateAll()"> Zen (+1 WIL, -1 REA)</label>
+        <label class="checkbox-label"><input type="checkbox" id="galak" onchange="updateAll()"> Galak (+1 INT, +1 WIL)</label>
+        <label class="checkbox-label"><input type="checkbox" id="deepweed" onchange="updateAll()"> Deepweed (+1 WIL, Astral)</label>
+        <label class="checkbox-label"><input type="checkbox" id="pinpoint" onchange="updateAll()"> Pinpoint (+1 W Wahrnehmung)</label>
+        <label class="checkbox-label"><input type="checkbox" id="aisa" onchange="updateAll()"> Aisa (+1 INT, +1 CHA)</label>
+        <label class="checkbox-label"><input type="checkbox" id="bliss" onchange="updateAll()"> Bliss (+1 WIL, -1 REA, -1 LOG)</label>
+        <label class="checkbox-label"><input type="checkbox" id="numb" onchange="updateAll()"> Numb (Schmerzresistenz)</label>
+        <label class="checkbox-label"><input type="checkbox" id="ripper" onchange="updateAll()"> Ripper (+2 STR, +2 KON, +1 REA, -2 LOG, -2 INT)</label>
+        <label class="checkbox-label"><input type="checkbox" id="wahrsager" onchange="updateAll()"> Wahrsager (+1 LOG, +1 INT)</label>
+      </div>
+    </div>
+
+    <div class="card" style="min-width:320px;">
+      <h2>3. Cyberdeck-Konfigurator</h2>
+      <div class="deck-select-header">
+        <label for="deckModelSelect">AKTIVES DECK-MODELL:</label>
+        <select id="deckModelSelect" onchange="changeDeckModel()">
+          <option value="Erica MCD-1">Erica MCD-1 (Stufe 1 | Array: 4,3,2,1 | Max Prog: 1)</option>
+          <option value="Microdeck Summit">Microdeck Summit (Stufe 1 | Array: 4,3,3,1 | Max Prog: 1)</option>
+          <option value="Microtronica Azteca 200">Microtronica Azteca 200 (Stufe 2 | Array: 5,4,3,2 | Max Prog: 2)</option>
+          <option value="Hermes Chariot" selected>Hermes Chariot (Stufe 2 | Array: 6,4,4,2 | Max Prog: 2)</option>
+          <option value="Novatech Navigator">Novatech Navigator (Stufe 3 | Array: 6,5,4,3 | Max Prog: 3)</option>
+          <option value="Renraku Tsurugi">Renraku Tsurugi (Stufe 3 | Array: 6,5,5,3 | Max Prog: 3)</option>
+          <option value="Sony CIY-720">Sony CIY-720 (Stufe 4 | Array: 7,6,5,4 | Max Prog: 4)</option>
+          <option value="Shiawase Cyber-5">Shiawase Cyber-5 (Stufe 5 | Array: 8,7,6,5 | Max Prog: 5)</option>
+          <option value="Fairlight Excalibur">Fairlight Excalibur (Stufe 6 | Array: 9,8,7,6 | Max Prog: 6)</option>
+        </select>
+        <button class="btn-set-default" onclick="setDefaultDeck()">Als Standard-Deck speichern</button>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-bottom:10px; font-size:0.85em; color:#aaa;">
+        <div>Gerätestufe (DR): <strong id="deckDRDisplay" style="color:#00ebd6;">2</strong></div>
+        <div>Max. Programme: <strong id="maxProgramsDisplay" style="color:#00ebd6;">2</strong></div>
+      </div>
+
+      <div class="deck-grid">
+        <div class="deck-box">
+          <span style="color:#ff5500; font-weight:bold;">Angriff</span>
+          <select id="arrA" onchange="adjustDeckArray('A')"></select>
+          <span id="finalA" style="font-size:0.8em; color:#ff5500;">Endwert: 2</span>
+        </div>
+        <div class="deck-box">
+          <span style="color:#00ebd6; font-weight:bold;">Schleicher</span>
+          <select id="arrS" onchange="adjustDeckArray('S')"></select>
+          <span id="finalS" style="font-size:0.8em; color:#00ebd6;">Endwert: 4</span>
+        </div>
+        <div class="deck-box">
+          <span style="color:#00bfff; font-weight:bold;">Datenver.</span>
+          <select id="arrD" onchange="adjustDeckArray('D')"></select>
+          <span id="finalD" style="font-size:0.8em; color:#00bfff;">Endwert: 6</span>
+        </div>
+        <div class="deck-box">
+          <span style="color:#ffff8f; font-weight:bold;">Firewall</span>
+          <select id="arrF" onchange="adjustDeckArray('F')"></select>
+          <span id="finalF" style="font-size:0.8em; color:#ffff8f;">Endwert: 4</span>
+        </div>
+      </div>
+
+      <label for="overclockTarget" style="margin-top:12px;">Übertakter-Ziel (+1):</label>
+      <select id="overclockTarget" onchange="updateAll()">
+        <option value="none">Keins</option>
+        <option value="A">Angriff (+1)</option>
+        <option value="S">Schleicher (+1)</option>
+        <option value="D">Datenverarbeitung (+1)</option>
+        <option value="F">Firewall (+1)</option>
+      </select>
+      
+      <label class="checkbox-label"><input type="checkbox" id="hotSim" checked onchange="updateAll()"> 🔥 Heißes Sim VR (+2 W Matrix)</label>
+      
+      <div id="runningSilentBox" style="margin-top:8px; padding:6px; border-radius:4px; border:1px solid #005f73; background:#102327; transition: all 0.2s;">
+        <label class="checkbox-label" style="font-weight:bold; color:#00ebd6; margin-top:0;">
+          <input type="checkbox" id="runningSilent" onchange="updateAll()"> 🥷 Schleichfahrt aktiv (-2 W auf Matrix-Aktionen)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <details class="card" style="margin-top:15px;">
+    <summary>4. Programme & Boni</summary>
+    <div class="details-content">
+      <div class="program-grid">
+        <div class="prog-section-title">⚙️ Basis- & Attributs-Programme</div>
+        <label class="checkbox-label"><input type="checkbox" id="progStealth" onchange="updateAll()"> Tarnkappe (+1 Schleicher-Attr.)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progStealthHardwired" checked onchange="updateAll()"> Tarnkappe (fest verdrahtet) (+1 Schleicher)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progDecryption" onchange="updateAll()"> Entschlüsselung (+1 Angriff-Attr.)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progEncryption" onchange="updateAll()"> Verschlüsselung (+1 Firewall-Attr.)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progToolbox" onchange="updateAll()"> Toolbox (+1 Datenverarb.-Attr.)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progSignalScrub" onchange="updateAll()"> Signalreiniger (Rauschen -1)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progVirtualMachine" onchange="updateAll()"> Virtuelle Maschine (+2 Slots, +1 M-Schaden)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progConfigurator" onchange="updateAll()"> Konfigurator (Schnellwechsel-Array)</label>
+
+        <div class="prog-section-title">⚔️ Hacking- & Aktions-Programme</div>
+        <label class="checkbox-label"><input type="checkbox" id="progExploit" onchange="updateAll()"> Ausnutzen (+2 W Hack on the Fly)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progSneak" onchange="updateAll()"> Irreführung (+2 W Verbergen / Ortungsschutz)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progTrack" onchange="updateAll()"> Mäuschen (+2 W Spur zurückverfolgen)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progEdit" onchange="updateAll()"> Editieren (+2 W Datei editieren)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progFork" onchange="updateAll()"> Gabel (2 Ziele gleichzeitig anvisieren)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progBrowse" onchange="updateAll()"> Schmöker (Halbiert Matrixsuche-Zeit)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progBabyMonitor" onchange="updateAll()"> Babymonitor (OS exakt & dauerhaft sichtbar)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progWrapper" onchange="updateAll()"> Verwandlung (Icon als anderes Icon tarnen)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progShredder" onchange="updateAll()"> Schredder (Dateien unwiederbringlich löschen)</label>
+
+        <div class="prog-section-title">🛡️ Schutz- & Kampf-Programme</div>
+        <label class="checkbox-label"><input type="checkbox" id="progArmor" onchange="updateAll()"> Panzerung (+2 W Matrix-Schadenswiderstand)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progShell" onchange="updateAll()"> Schutzschirm (+1 W M- & Biofeedback-Widerstand)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progBiofilter" onchange="updateAll()"> Biofeedback-Filter (+2 W Biofeedback-Schutz)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progDefuse" onchange="updateAll()"> Splitterschutz (+2 W Schutz v. Datenbomben)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progToughness" onchange="updateAll()"> Härte (+1 Widerstand Matrix-Schaden)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progBlackout" onchange="updateAll()"> Blackout (Zusätzlicher geistiger Biofeedback-Schaden)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progLockdown" onchange="updateAll()"> Fessel (Link-Lock / Verhindert Ausstöpseln)</label>
+
+        <div class="prog-section-title">🎯 Spezial-Apps & Assistenten</div>
+        <label class="checkbox-label"><input type="checkbox" id="progDiagnostics" onchange="updateAll()"> Diagnose-App (+2 W Hardware-Diagnose)</label>
+        <label class="checkbox-label"><input type="checkbox" id="progDeAngelo" onchange="updateAll()"> Suche de Angelo Host (+2 W AR-Kunst Suche)</label>
+        <label class="checkbox-label"><input type="checkbox" id="agentAssist" onchange="updateAll()"> Agent Stufe 2 (+2 W Teamwork-Unterstützung)</label>
+      </div>
+
+      <h3 style="margin-top:12px; font-size:0.85em; color:#00ebd6;">Sonder-Vorteile (SL-abhängig):</h3>
+      <div style="display:flex; gap:15px; flex-wrap:wrap;">
+        <label class="checkbox-label"><input type="checkbox" id="analyticMind" onchange="updateAll()"> Analytischer Geist (+2 W)</label>
+        <label class="checkbox-label"><input type="checkbox" id="perceptive" checked onchange="updateAll()"> Aufmerksamkeit (+1 W Wahrnehmung)</label>
+      </div>
+    </div>
+  </details>
+
+  <div class="row-6-9">
+    <div class="init-box">
+      <h2 style="font-size:1em;">5. ⚡ Initiative</h2>
+      <div class="init-grid">
+        <div class="init-card">
+          <header>Physisch</header>
+          <div id="initPhys">8 + 1W6</div>
+        </div>
+        <div class="init-card">
+          <header>Matrix AR</header>
+          <div id="initAR">8 + 1W6</div>
+        </div>
+        <div class="init-card">
+          <header>VR (Kalt)</header>
+          <div id="initCold">12 + 3W6</div>
+        </div>
+        <div class="init-card">
+          <header>VR (Heiß 🔥)</header>
+          <div id="initHot">12 + 4W6</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edge-box">
+      <h2 style="color:#00ebd6; font-size:1em;">6. 🎲 Edge Tracker</h2>
+      <div class="counter-controls">
+        <div class="counter-display" id="edgeDisplay" style="color:#00ebd6;">3 / 3</div>
+        <button class="ctrl-btn" onclick="modEdge(-1)">-1</button>
+        <button class="ctrl-btn" onclick="modEdge(1)">+1</button>
+        <button class="ctrl-btn" onclick="resetEdge()" style="border-color:#00ebd6;">Reset</button>
+      </div>
+    </div>
+
+    <div class="os-box">
+      <h2 style="color:#ff5500; font-size:1em;">7. 🚨 Overwatch (OS)</h2>
+      <div class="counter-controls">
+        <div class="counter-display" id="osDisplay" style="color:#00ebd6;">0</div>
+        <button class="ctrl-btn" onclick="modOS(1)">+1</button>
+        <button class="ctrl-btn" onclick="modOS(5)">+5</button>
+        <button class="ctrl-btn" style="border-color:#ff0055; color:#ff0055;" onclick="resetOS()">Reboot</button>
+      </div>
+      <div id="osStatus" style="font-size:0.75em; font-weight:bold; color:#00ebd6; margin-top:4px;">Status: Sicher</div>
+    </div>
+
+    <div class="damage-box">
+      <h2 style="color:#ff0055; font-size:1em;">8. 🩺 Zustandsmonitor</h2>
+      <div style="font-size:0.8em; color:#aaa; margin-bottom:4px;">Wundabzug: <strong id="calculatedWounds" style="color:#ff0055; font-size:1em;">0</strong></div>
+      
+      <div><strong style="font-size:0.75em; color:#ddd;">Körperlich (9 Max):</strong></div>
+      <div class="cm-grid" id="physCMGrid"></div>
+
+      <div style="margin-top:4px;"><strong style="font-size:0.75em; color:#ddd;">Geistig (11 Max):</strong></div>
+      <div class="cm-grid" id="stunCMGrid"></div>
+    </div>
+  </div>
+
+  <div class="custom-combo-box">
+    <h2 style="color:#00bfff;">9. 🎯 Dynamischer Fertigkeits-Rechner</h2>
+    <div class="container">
+      <div style="flex:2;">
+        <label for="customSkillInput">Fertigkeit tippen (Tipp-Suche):</label>
+        <input type="text" id="customSkillInput" list="customSkillList" placeholder="z. B. Comp... / Hac..." oninput="onCustomComboInput()" onfocus="this.value=''">
+        <datalist id="customSkillList"></datalist>
+      </div>
+
+      <div style="flex:1;">
+        <label for="customAttrSelect">Gefordertes Attribut:</label>
+        <select id="customAttrSelect" onchange="updateCustomCombo()">
+          <option value="LOG">LOG (Logik)</option>
+          <option value="INT">INT (Intuition)</option>
+          <option value="CHA">CHA (Charisma)</option>
+          <option value="GES">GES (Geschicklichkeit)</option>
+          <option value="REA">REA (Reaktion)</option>
+          <option value="WIL">WIL (Willenskraft)</option>
+          <option value="KON">KON (Konstitution)</option>
+          <option value="STR">STR (Stärke)</option>
+        </select>
+      </div>
+
+      <div style="flex:1;">
+        <label class="checkbox-label" style="margin-top:25px;">
+          <input type="checkbox" id="customSpecBonus" onchange="updateCustomCombo()"> Spezialisierung (+2 W)
+        </label>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; font-size:1.1em; background:#121212; padding:10px; border-radius:6px; border-left:4px solid #00bfff;" id="customComboResult"></div>
+  </div>
+
+  <div class="card" style="margin-top:15px;">
+    <h2>10. Matrix-Aktion Auswählen & Berechnen</h2>
+    <label for="actionSelect">Matrix-Aktion wählen:</label>
+    <select id="actionSelect" onchange="updateSelectedAction()"></select>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Aktion</th>
+          <th>Eigene Probe</th>
+          <th>Limit</th>
+          <th>Würfelpool</th>
+          <th>Mit Edge</th>
+          <th>OS Hinzufügen</th>
+        </tr>
+      </thead>
+      <tbody id="selectedActionTable"></tbody>
+    </table>
+  </div>
+
+  <div class="workflow-box">
+    <h2 style="color:#9932cc;">11. 🔄 Interaktive Matrix Workflows & Infiltration Templates</h2>
+    <label for="workflowSelect">Wähle ein Hacking-Szenario / Template:</label>
+    <select id="workflowSelect" onchange="renderInteractiveWorkflow()">
+      <option value="stealth">Workflow A: Lautlos Einfliegen & Infiltrieren (Stealth-Hacking)</option>
+      <option value="combat">Workflow B: Holzhammer & Matrix-Kampf (Brute Force)</option>
+      <option value="host">Workflow C: Host-Infiltration & Datei-Diebstahl</option>
+      <option value="rigging">Workflow D: Gerät / Drohne übernehmen (Control Device)</option>
+      <option value="direct">Workflow E: Direktverbindung (Hardware Kabel-Infiltration)</option>
+      <option value="trace">Workflow F: Aufklärung & Feind-Ortung (Trace Icon)</option>
+      <option value="abort">Workflow G: Notfall-Flucht & Abbrechen (Jack Out / Reboot)</option>
+    </select>
+
+    <div id="workflowDisplay" style="margin-top:15px;"></div>
+  </div>
+
+  <div style="margin-top:25px;">
+    <h2>12. 📚 Gesamtübersicht aller Matrix-Aktionen</h2>
+    
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:15px;">
+      <input type="text" id="actionSearchInput" placeholder="🔍 Aktion suchen (z.B. Hack, Schaden, Datei)..." oninput="renderActionCards()" style="flex:2; min-width:200px;">
+      <div style="flex:3; min-width:250px;">
+        <button class="filter-btn active" onclick="filterActions('all', this)">Alle</button>
+        <button class="filter-btn" onclick="filterActions('stealth', this)">Infiltration / Stealth</button>
+        <button class="filter-btn" onclick="filterActions('combat', this)">Kampf / Angriff</button>
+        <button class="filter-btn" onclick="filterActions('system', this)">System / Geräte</button>
+      </div>
+    </div>
+
+    <div class="action-grid" id="actionCardsContainer"></div>
+  </div>
+
+  <script>
+    const deckData = {
+      "Erica MCD-1": { dr: 1, array: [4, 3, 2, 1], prog: 1 },
+      "Microdeck Summit": { dr: 1, array: [4, 3, 3, 1], prog: 1 },
+      "Microtronica Azteca 200": { dr: 2, array: [5, 4, 3, 2], prog: 2 },
+      "Hermes Chariot": { dr: 2, array: [6, 4, 4, 2], prog: 2 },
+      "Novatech Navigator": { dr: 3, array: [6, 5, 4, 3], prog: 3 },
+      "Renraku Tsurugi": { dr: 3, array: [6, 5, 5, 3], prog: 3 },
+      "Sony CIY-720": { dr: 4, array: [7, 6, 5, 4], prog: 4 },
+      "Shiawase Cyber-5": { dr: 5, array: [8, 7, 6, 5], prog: 5 },
+      "Fairlight Excalibur": { dr: 6, array: [9, 8, 7, 6], prog: 6 }
+    };
+
+    let currentOS = 0;
+    let remainingEdge = 3;
+    let filledPhysCM = 0;
+    let filledStunCM = 0;
+
+    function changeDeckModel() {
+      const select = document.getElementById("deckModelSelect");
+      const chosenModel = select.value;
+      const data = deckData[chosenModel];
+
+      document.getElementById("deckDRDisplay").innerText = data.dr;
+      document.getElementById("maxProgramsDisplay").innerText = data.prog;
+
+      const dropdowns = ["arrA", "arrS", "arrD", "arrF"];
+      dropdowns.forEach((id, idx) => {
+        const d = document.getElementById(id);
+        d.innerHTML = "";
+        data.array.forEach(val => {
+          let opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          d.appendChild(opt);
+        });
+        d.selectedIndex = idx % data.array.length;
+      });
+
+      localStorage.setItem("tealOS_savedDeckModel", chosenModel);
+      updateAll();
+    }
+
+    function setDefaultDeck() {
+      const chosenModel = document.getElementById("deckModelSelect").value;
+      localStorage.setItem("tealOS_savedDeckModel", chosenModel);
+      alert("Standard-Deck erfolgreich auf '" + chosenModel + "' gesetzt!");
+    }
+
+    function modEdge(val) {
+      let maxEdge = getVal('baseEDG');
+      remainingEdge = Math.max(0, Math.min(maxEdge, remainingEdge + val));
+      updateEdgeDisplay();
+      updateAll();
+    }
+
+    function resetEdge() {
+      remainingEdge = getVal('baseEDG');
+      updateEdgeDisplay();
+      updateAll();
+    }
+
+    function updateEdgeDisplay() {
+      let maxEdge = getVal('baseEDG');
+      document.getElementById('edgeDisplay').innerText = `${remainingEdge} / ${maxEdge}`;
+    }
+
+    function modOS(val) {
+      currentOS = Math.max(0, currentOS + val);
+      updateOSDisplay();
+    }
+
+    function resetOS() {
+      currentOS = 0;
+      updateOSDisplay();
+    }
+
+    function addDefenseHitsToOS(inputId) {
+      let val = parseInt(document.getElementById(inputId).value || 0);
+      if (val > 0) {
+        modOS(val);
+      }
+    }
+
+    function updateOSDisplay() {
+      let disp = document.getElementById('osDisplay');
+      let stat = document.getElementById('osStatus');
+      disp.innerText = currentOS;
+
+      if (currentOS >= 40) {
+        disp.style.borderColor = '#ff0055';
+        disp.style.color = '#ff0055';
+        stat.innerText = '🚨 KRITISCH: Drohende GOD-Konvergenz!';
+        stat.style.color = '#ff0055';
+      } else if (currentOS >= 25) {
+        disp.style.borderColor = '#ffff8f';
+        disp.style.color = '#ffff8f';
+        stat.innerText = '⚠️ WARNUNG: Erhöhter Overwatch-Wert';
+        stat.style.color = '#ffff8f';
+      } else {
+        disp.style.borderColor = '#00ebd6';
+        disp.style.color = '#00ebd6';
+        stat.innerText = 'Status: Sicher / Unbemerkt';
+        stat.style.color = '#00ebd6';
+      }
+    }
+
+    function renderConditionMonitors() {
+      let physGrid = document.getElementById('physCMGrid');
+      let stunGrid = document.getElementById('stunCMGrid');
+      physGrid.innerHTML = '';
+      stunGrid.innerHTML = '';
+
+      for (let i = 1; i <= 9; i++) {
+        let box = document.createElement('div');
+        box.className = 'cm-box' + (i <= filledPhysCM ? ' filled' : '');
+        box.innerText = i;
+        box.onclick = function() {
+          filledPhysCM = (filledPhysCM === i) ? i - 1 : i;
+          updateAll();
+        };
+        physGrid.appendChild(box);
+      }
+
+      for (let i = 1; i <= 11; i++) {
+        let box = document.createElement('div');
+        box.className = 'cm-box' + (i <= filledStunCM ? ' filled' : '');
+        box.innerText = i;
+        box.onclick = function() {
+          filledStunCM = (filledStunCM === i) ? i - 1 : i;
+          updateAll();
+        };
+        stunGrid.appendChild(box);
+      }
+
+      let totalWoundPenalty = Math.floor(filledPhysCM / 3) + Math.floor(filledStunCM / 3);
+      document.getElementById('calculatedWounds').innerText = totalWoundPenalty > 0 ? `-${totalWoundPenalty}` : '0';
+    }
+
+    function getWounds() {
+      return Math.floor(filledPhysCM / 3) + Math.floor(filledStunCM / 3);
+    }
+
+    const allSkillsList = [
+      { key: "akrobatik", name: "Akrobatik", rating: 1, defaultAttr: "GES" },
+      { key: "arkana", name: "Arkana", rating: 0, defaultAttr: "LOG" },
+      { key: "biotechnologie", name: "Biotechnologie", rating: 0, defaultAttr: "LOG" },
+      { key: "bodenfahrzeuge", name: "Bodenfahrzeuge", rating: 2, defaultAttr: "REA" },
+      { key: "chemie", name: "Chemie", rating: 1, defaultAttr: "LOG" },
+      { key: "computer", name: "Computer", rating: 3, defaultAttr: "LOG" },
+      { key: "deutsch", name: "Deutsch", rating: 0, defaultAttr: "INT" },
+      { key: "einschüchtern", name: "Einschüchtern", rating: 1, defaultAttr: "CHA" },
+      { key: "elektronische_kriegsführung", name: "Elektronische Kriegsführung", rating: 4, defaultAttr: "LOG" },
+      { key: "englisch", name: "Englisch", rating: 3, defaultAttr: "INT" },
+      { key: "entfesseln", name: "Entfesseln", rating: 0, defaultAttr: "GES" },
+      { key: "erste_hilfe", name: "Erste Hilfe", rating: 1, defaultAttr: "LOG" },
+      { key: "fahrzeugmechanik", name: "Fahrzeugmechanik", rating: 0, defaultAttr: "LOG" },
+      { key: "fingerfertigkeit", name: "Fingerfertigkeit", rating: 3, defaultAttr: "GES" },
+      { key: "flugzeuge", name: "Flugzeuge", rating: 0, defaultAttr: "REA" },
+      { key: "forensik", name: "Forensik", rating: 4, defaultAttr: "LOG" },
+      { key: "freifall", name: "Freifall", rating: 0, defaultAttr: "KON" },
+      { key: "fälschen", name: "Fälschen", rating: 3, defaultAttr: "LOG" },
+      { key: "führung", name: "Führung", rating: 2, defaultAttr: "CHA" },
+      { key: "gebräuche", name: "Gebräuche", rating: 2, defaultAttr: "CHA" },
+      { key: "geschütze", name: "Geschütze", rating: 1, defaultAttr: "GES" },
+      { key: "gewehre", name: "Gewehre", rating: 0, defaultAttr: "GES" },
+      { key: "hacking", name: "Hacking", rating: 4, defaultAttr: "LOG" },
+      { key: "handwerk", name: "Handwerk / Malerei", rating: 3, defaultAttr: "INT" },
+      { key: "hardware", name: "Hardware", rating: 3, defaultAttr: "LOG" },
+      { key: "industriemechanik", name: "Industriemechanik", rating: 0, defaultAttr: "LOG" },
+      { key: "klingenwaffen", name: "Klingenwaffen", rating: 0, defaultAttr: "GES" },
+      { key: "knüppel", name: "Knüppel", rating: 0, defaultAttr: "GES" },
+      { key: "kunst", name: "Kunstgeschichte", rating: 5, defaultAttr: "LOG" },
+      { key: "kybernetik", name: "Kybernetik", rating: 0, defaultAttr: "LOG" },
+      { key: "laufen", name: "Laufen", rating: 1, defaultAttr: "STR" },
+      { key: "leben_im_sprawl", name: "Leben im Sprawl", rating: 2, defaultAttr: "INT" },
+      { key: "luftfahrtmechanik", name: "Luftfahrtmechanik", rating: 0, defaultAttr: "LOG" },
+      { key: "läufer", name: "Läufer", rating: 1, defaultAttr: "REA" },
+      { key: "matrix", name: "Matrix-Wissen", rating: 3, defaultAttr: "LOG" },
+      { key: "matrix_bedrohungen", name: "Matrix Bedrohungen", rating: 2, defaultAttr: "LOG" },
+      { key: "matrixkampf", name: "Matrixkampf", rating: 4, defaultAttr: "LOG" },
+      { key: "medizin", name: "Medizin", rating: 0, defaultAttr: "LOG" },
+      { key: "navigation", name: "Navigation", rating: 0, defaultAttr: "INT" },
+      { key: "pharmakologie", name: "Pharmakologie", rating: 3, defaultAttr: "LOG" },
+      { key: "pistolen", name: "Pistolen", rating: 4, defaultAttr: "GES" },
+      { key: "projektilwaffen", name: "Projektilwaffen", rating: 0, defaultAttr: "GES" },
+      { key: "raumfahrzeuge", name: "Raumfahrzeuge", rating: 0, defaultAttr: "REA" },
+      { key: "recht", name: "Recht", rating: 1, defaultAttr: "LOG" },
+      { key: "schattengemeinde", name: "Schattengemeinde", rating: 1, defaultAttr: "INT" },
+      { key: "schiffe", name: "Schiffe", rating: 0, defaultAttr: "REA" },
+      { key: "schleichen", name: "Schleichen", rating: 3, defaultAttr: "GES" },
+      { key: "schlosser", name: "Schlosser", rating: 2, defaultAttr: "GES" },
+      { key: "schnellfeuerwaffen", name: "Schnellfeuerwaffen", rating: 0, defaultAttr: "GES" },
+      { key: "schwarzmarkt", name: "Schwarzmarkt", rating: 3, defaultAttr: "INT" },
+      { key: "schwere_waffen", name: "Schwere Waffen", rating: 0, defaultAttr: "GES" },
+      { key: "schwimmen", name: "Schwimmen", rating: 1, defaultAttr: "STR" },
+      { key: "seefahrtmechanik", name: "Seefahrtmechanik", rating: 0, defaultAttr: "LOG" },
+      { key: "software", name: "Software", rating: 3, defaultAttr: "LOG" },
+      { key: "sprengstoffe", name: "Sprengstoffe", rating: 0, defaultAttr: "LOG" },
+      { key: "spurenlesen", name: "Spurenlesen", rating: 0, defaultAttr: "INT" },
+      { key: "survival", name: "Survival", rating: 2, defaultAttr: "WIL" },
+      { key: "tauchen", name: "Tauchen", rating: 0, defaultAttr: "KON" },
+      { key: "tierführung", name: "Tierführung", rating: 0, defaultAttr: "CHA" },
+      { key: "unterricht", name: "Unterricht", rating: 0, defaultAttr: "CHA" },
+      { key: "verhandlung", name: "Verhandlung", rating: 2, defaultAttr: "CHA" },
+      { key: "verkleiden", name: "Verkleiden", rating: 3, defaultAttr: "INT" },
+      { key: "verkörperung", name: "Verkörperung", rating: 2, defaultAttr: "CHA" },
+      { key: "vorführung", name: "Vorführung", rating: 2, defaultAttr: "CHA" },
+      { key: "waffenbau", name: "Waffenbau", rating: 0, defaultAttr: "LOG" },
+      { key: "waffenloser_kampf", name: "Waffenloser Kampf", rating: 1, defaultAttr: "GES" },
+      { key: "wahrnehmung", name: "Wahrnehmung", rating: 4, defaultAttr: "INT" },
+      { key: "wurfwaffen", name: "Wurfwaffen", rating: 0, defaultAttr: "GES" },
+      { key: "überreden", name: "Überreden", rating: 2, defaultAttr: "CHA" }
+    ];
+
+    let currentSelectedCustomSkill = allSkillsList.find(s => s.key === "computer");
+    let currentCategoryFilter = 'all';
+
+    const matrixActions = [
+      { id: "hotf", name: "Eiliges Hacken (Hack on the Fly)", cat: "stealth", skill: "hacking", attr: "LOG", limit: "S", isIllegal: true, progBonus: "progExploit", bonusDice: 2, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "Keine", effect: "Platzierte Marke lautlos setzen; bei Nettoerfolgen Infos / Gitterwechsel." },
+      { id: "bf", name: "Injektion / Marke setzen (Brute Force)", cat: "combat", skill: "matrixkampf", attr: "LOG", limit: "A", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "Keine", effect: "Setzt Marke + verursacht 1 Kästchen Matrix-Schaden pro 2 Nettoerfolge." },
+      { id: "cf", name: "Datei-Schutz aufheben (Crack File)", cat: "stealth", skill: "hacking", attr: "LOG", limit: "A", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Schutz-Stufe x 2", actionType: "Komplex", marks: "1 Marke", effect: "Entfernt den Schutz/Verschlüsselung von einer Matrix-Datei." },
+      { id: "cp", name: "Programm abstürzen lassen (Crash Program)", cat: "combat", skill: "matrixkampf", attr: "LOG", limit: "A", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Intuition + Firewall", actionType: "Komplex", marks: "1 Marke", effect: "Deaktiviert ein ausgewähltes aktives Programm des Ziels." },
+      { id: "ds", name: "Datenpfeil (Data Spike)", cat: "combat", skill: "matrixkampf", attr: "LOG", limit: "A", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Intuition + Firewall", actionType: "Komplex", marks: "Keine", effect: "Fügt Matrix-Schaden zu = [Angriff-Wert] + 1 pro Nettoerfolg + 2 pro Marke." },
+      { id: "em", name: "Marke löschen (Erase Mark)", cat: "system", skill: "computer", attr: "LOG", limit: "A", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "Spezielle", effect: "Löscht eine fremde Marke von deinem Icon oder Gerät." },
+      { id: "js", name: "Signale stören (Jam Signals)", cat: "system", skill: "elektronische_kriegsführung", attr: "LOG", limit: "F", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine (Automatisch)", actionType: "Komplex", marks: "Besitzer", effect: "Erhöht das Rauschen im Umkreis von 100m um die erzielten Erfolge." },
+      { id: "ci", name: "Icon ändern (Change Icon)", cat: "system", skill: "none", attr: "NONE", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "Besitzer", effect: "Ändert das visuelle Erscheinungsbild deines Icons in der Matrix." },
+      { id: "cd", name: "Befehl erteilen (Control Device)", cat: "system", skill: "elektronische_kriegsführung", attr: "LOG", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Variabel / Gerät", actionType: "Variabel", marks: "1-3 Marken", effect: "Führt eine physische/digitale Aktion über ein ferngesteuertes Gerät aus." },
+      { id: "ef", name: "Datei editieren (Edit File)", cat: "stealth", skill: "computer", attr: "LOG", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Intuition + Firewall", actionType: "Komplex", marks: "1 Marke", effect: "Erstellt, verändert, kopiert oder löscht eine Datei." },
+      { id: "eh", name: "Host betreten/verlassen (Enter/Exit Host)", cat: "stealth", skill: "none", attr: "NONE", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "1 Marke", effect: "Betritt oder verlässt einen Host (erfordert 1 Marke auf dem Host)." },
+      { id: "gh", name: "Gitter wechseln (Grid Hop)", cat: "system", skill: "computer", attr: "LOG", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine / Stufe", actionType: "Einfach", marks: "Keine", effect: "Wechselt das lokale/globale Matrix-Gitter." },
+      { id: "im", name: "Marke einladen (Invite Mark)", cat: "system", skill: "none", attr: "NONE", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "Besitzer", effect: "Lädt eine Persona/Gerät ein, eine Marke auf deinem Icon zu platzieren." },
+      { id: "jr", name: "In Rigger-Gerät springen (Jump into Rigged Device)", cat: "system", skill: "elektronische_kriegsführung", attr: "LOG", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine / Besitzer", actionType: "Komplex", marks: "3 Marken", effect: "Übernimmt die direkte Steuerung (Rigging) einer Drohne oder eines Fahrzeugs." },
+      { id: "mp", name: "Matrix-Wahrnehmung (Matrix Perception)", cat: "stealth", skill: "computer", attr: "INT", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Logik + Schleicher", actionType: "Einfach", marks: "Keine", effect: "Erkennt Icons, Schleicher, Datenbomben oder Details (1 Detail pro Erfolg)." },
+      { id: "ms", name: "Matrixsuche (Matrix Search)", cat: "stealth", skill: "computer", attr: "INT", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Schwellenwert", actionType: "Gedehnt", marks: "Keine", effect: "Sucht Informationen im öffentlichen Gitter oder Host." },
+      { id: "rd", name: "Gerät neustarten (Reboot Device)", cat: "system", skill: "computer", attr: "LOG", limit: "D", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "3 Marken", effect: "Startet ein Gerät neu und löscht damit alle darauf befindlichen Marken." },
+      { id: "sm", name: "Nachricht senden (Send Message)", cat: "system", skill: "none", attr: "NONE", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "Keine", effect: "Sendet eine Text-, Audio- oder Videonachricht in der Matrix." },
+      { id: "sw", name: "Modus wechseln (Switch Interface Mode)", cat: "system", skill: "none", attr: "NONE", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "Keine", effect: "Schaltet zwischen AR, Cold-Sim VR und Hot-Sim VR um." },
+      { id: "ti", name: "Spur zurückverfolgen (Trace Icon)", cat: "stealth", skill: "computer", attr: "INT", limit: "D", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "2 Marken", effect: "Ermittelt den physischen Standort des Ziel-Geräts." },
+      { id: "co", name: "OS überprüfen (Check OS)", cat: "system", skill: "elektronische_kriegsführung", attr: "LOG", limit: "D", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Einfach", marks: "Keine", effect: "Überprüft deinen aktuellen Overwatch-Wert (OS)." },
+      { id: "fd", name: "Gerät formatieren (Format Device)", cat: "combat", skill: "computer", attr: "LOG", limit: "D", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Willenskraft + Firewall", actionType: "Komplex", marks: "3 Marken", effect: "Richtet das Dateisystem des Ziels zugrunde (Gerät unbrauchbar bis Re-Format)." },
+      { id: "hi", name: "Verschleiern (Hide)", cat: "stealth", skill: "elektronische_kriegsführung", attr: "INT", limit: "S", isIllegal: true, progBonus: "progSneak", bonusDice: 2, opposed: "Intuition + Datenverarb.", actionType: "Komplex", marks: "Keine", effect: "Verbirgt dein Icon vor einem Ziel, das dich bereits entdeckt hat." },
+      { id: "sb", name: "Datenbombe scharfschalten (Set Data Bomb)", cat: "system", skill: "software", attr: "LOG", limit: "S", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Keine", actionType: "Komplex", marks: "1 Marke", effect: "Schützt eine Datei mit einer Datenbombe (verursacht Schaden bei unbefugtem Zugriff)." },
+      { id: "db", name: "Datenbombe entschärfen (Disarm Data Bomb)", cat: "stealth", skill: "software", attr: "INT", limit: "F", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Datenbombe Stufe x 2", actionType: "Komplex", marks: "1 Marke", effect: "Entfernt eine Datenbombe sicher von einer Datei." },
+      { id: "sn", name: "Mithören / Schnüffeln (Snoop)", cat: "stealth", skill: "elektronische_kriegsführung", attr: "INT", limit: "S", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Logik + Firewall", actionType: "Komplex", marks: "1 Marke", effect: "Klinkt sich in den Datenstrom/Kommunikation eines Ziels ein." },
+      { id: "sc", name: "Befehl vortäuschen (Spoof Command)", cat: "stealth", skill: "hacking", attr: "INT", limit: "S", isIllegal: true, progBonus: "", bonusDice: 0, opposed: "Logik + Firewall", actionType: "Komplex", marks: "1 Marke auf Besitzer", effect: "Sendet einen gefälschten Befehl an ein Gerät im Namen seines Besitzers." },
+      { id: "jo", name: "Ausstöpseln (Jack Out)", cat: "system", skill: "hardware", attr: "WIL", limit: "F", isIllegal: false, progBonus: "", bonusDice: 0, opposed: "Logik + Firewall", actionType: "Komplex", marks: "Keine", effect: "Trennt die Verbindung zur Matrix (Verhindert/Mindert Ausstöpsel-Schaden)." }
+    ];
+
+    function initDatalists() {
+      const cList = document.getElementById('customSkillList');
+      cList.innerHTML = '';
+
+      allSkillsList.forEach(s => {
+        let optC = document.createElement('option');
+        optC.value = `${s.name} (Stufe ${s.rating})`;
+        cList.appendChild(optC);
+      });
+
+      document.getElementById('customSkillInput').value = `${currentSelectedCustomSkill.name} (Stufe ${currentSelectedCustomSkill.rating})`;
+      document.getElementById('customAttrSelect').value = currentSelectedCustomSkill.defaultAttr;
+
+      const actSel = document.getElementById('actionSelect');
+      actSel.innerHTML = '';
+      matrixActions.forEach((act, index) => {
+        let opt = document.createElement('option');
+        opt.value = index;
+        opt.innerText = act.name + (act.isIllegal ? " 🚨" : "");
+        actSel.appendChild(opt);
+      });
+    }
+
+    function onCustomComboInput() {
+      let val = document.getElementById('customSkillInput').value.toLowerCase();
+      let found = allSkillsList.find(s => s.name.toLowerCase() === val || val.startsWith(s.name.toLowerCase()));
+      if (found) {
+        currentSelectedCustomSkill = found;
+        document.getElementById('customAttrSelect').value = found.defaultAttr;
+        updateCustomCombo();
+      }
+    }
+
+    function getVal(id) { return parseInt(document.getElementById(id).value || 0); }
+    function isChecked(id) { return document.getElementById(id) && document.getElementById(id).checked; }
+
+    function adjustDeckArray(changedAttr) {
+      const attrs = ['A', 'S', 'D', 'F'];
+      let selectedDeck = document.getElementById("deckModelSelect").value;
+      let values = [...deckData[selectedDeck].array];
+      
+      let currentValues = {};
+      attrs.forEach(attr => {
+        currentValues[attr] = parseInt(document.getElementById('arr' + attr).value);
+      });
+
+      let changedVal = currentValues[changedAttr];
+      let indexInValues = values.indexOf(changedVal);
+      if (indexInValues > -1) {
+        values.splice(indexInValues, 1);
+      }
+
+      attrs.forEach(attr => {
+        if (attr !== changedAttr) {
+          let valToAssign = values.shift();
+          if (valToAssign !== undefined) {
+            document.getElementById('arr' + attr).value = valToAssign;
+          }
+        }
+      });
+
+      updateAll();
+    }
+
+    function calculateFinalDeckLimits() {
+      let base = {
+        A: parseInt(document.getElementById('arrA').value) || 0,
+        S: parseInt(document.getElementById('arrS').value) || 0,
+        D: parseInt(document.getElementById('arrD').value) || 0,
+        F: parseInt(document.getElementById('arrF').value) || 0
+      };
+
+      let overclock = document.getElementById('overclockTarget').value;
+      if (overclock !== 'none') base[overclock] += 1;
+
+      if (isChecked('progDecryption')) base.A += 1;
+      if (isChecked('progStealth')) base.S += 1;
+      if (isChecked('progStealthHardwired')) base.S += 1;
+      if (isChecked('progToolbox')) base.D += 1;
+      if (isChecked('progEncryption')) base.F += 1;
+
+      document.getElementById('finalA').innerText = "Endwert: " + base.A;
+      document.getElementById('finalS').innerText = "Endwert: " + base.S;
+      document.getElementById('finalD').innerText = "Endwert: " + base.D;
+      document.getElementById('finalF').innerText = "Endwert: " + base.F;
+
+      return base;
+    }
+
+    function getCurAttr() {
+      let logMod = (isChecked('psyche') ? 1 : 0) + (isChecked('betameth') ? 1 : 0) + (isChecked('wahrsager') ? 1 : 0) - (isChecked('bliss') ? 1 : 0) - (isChecked('ripper') ? 2 : 0);
+      let intMod = (isChecked('psyche') ? 1 : 0) + (isChecked('ex') ? 1 : 0) + (isChecked('push') ? 1 : 0) + (isChecked('redMescaline') ? 1 : 0) + (isChecked('galak') ? 1 : 0) + (isChecked('aisa') ? 1 : 0) + (isChecked('wahrsager') ? 1 : 0) - (isChecked('ripper') ? 2 : 0);
+      let chaMod = (isChecked('novacoke') ? 1 : 0) + (isChecked('push') ? 1 : 0) + (isChecked('aisa') ? 1 : 0);
+      let gesMod = (isChecked('novacoke') ? 1 : 0);
+      let reaMod = (isChecked('novacoke') ? 1 : 0) + (isChecked('cram') ? 1 : 0) + (isChecked('overdrive') ? 1 : 0) + (isChecked('ripper') ? 1 : 0) - (isChecked('zen') ? 1 : 0) - (isChecked('bliss') ? 1 : 0);
+      let wilMod = (isChecked('betameth') ? 1 : 0) + (isChecked('ex') ? 1 : 0) + (isChecked('redMescaline') ? 1 : 0) + (isChecked('zen') ? 1 : 0) + (isChecked('galak') ? 1 : 0) + (isChecked('deepweed') ? 1 : 0) + (isChecked('bliss') ? 1 : 0);
+
+      return {
+        LOG: getVal('baseLOG') + logMod,
+        INT: getVal('baseINT') + intMod,
+        CHA: getVal('baseCHA') + chaMod,
+        GES: getVal('baseGES') + gesMod,
+        REA: getVal('baseREA') + reaMod,
+        WIL: getVal('baseWIL') + wilMod,
+        STR: getVal('baseSTR'),
+        KON: getVal('baseKON')
+      };
+    }
+
+    function calculateActionCalc(actId) {
+      let act = matrixActions.find(a => a.id === actId);
+      if (!act) return { pool: 0, edge: 0, limitStr: "-" };
+
+      let attrs = getCurAttr();
+      let wounds = getWounds();
+      let hotSimBonus = isChecked('hotSim') ? 2 : 0;
+      let agentBonus = isChecked('agentAssist') ? 2 : 0;
+      let overdriveLogBonus = isChecked('overdrive') ? 1 : 0;
+      let deckLimits = calculateFinalDeckLimits();
+
+      let isAuto = (act.skill === "none");
+      let sFound = allSkillsList.find(s => s.key === act.skill);
+      let skillVal = isAuto ? 0 : (sFound ? sFound.rating : 0);
+      let attrVal = isAuto ? 0 : attrs[act.attr];
+      let progBonus = (act.progBonus && isChecked(act.progBonus)) ? act.bonusDice : 0;
+      
+      let totalPool = isAuto ? 0 : Math.max(0, skillVal + attrVal - wounds + hotSimBonus + agentBonus + progBonus + (act.attr === "LOG" ? overdriveLogBonus : 0));
+      let edgePool = isAuto ? 0 : (totalPool + remainingEdge);
+
+      return {
+        id: act.id,
+        limit: act.limit,
+        isIllegal: act.isIllegal,
+        isAuto: isAuto,
+        pool: totalPool,
+        edge: edgePool,
+        limitStr: `[${act.limit}: ${deckLimits[act.limit]}]`,
+        formula: isAuto ? 'Automatisch' : `${act.skill.toUpperCase()} (${skillVal}) + ${act.attr} (${attrVal}) + HotSim(2) ${progBonus ? '+ Prog(' + progBonus + ')' : ''} ${wounds ? '- Wunden(' + wounds + ')' : ''}`
+      };
+    }
+
+    function updateInitiative() {
+      let attrs = getCurAttr();
+      let deck = calculateFinalDeckLimits();
+      let cramDice = isChecked('cram') ? 1 : 0;
+      let wounds = getWounds();
+
+      let basePhys = Math.max(1, attrs.REA + attrs.INT - wounds);
+      let physDice = 1 + cramDice;
+      document.getElementById('initPhys').innerText = `${basePhys} + ${physDice}W6`;
+
+      document.getElementById('initAR').innerText = `${basePhys} + ${physDice}W6`;
+
+      let baseVR = Math.max(1, deck.D + attrs.INT - wounds);
+      document.getElementById('initCold').innerText = `${baseVR} + 3W6`;
+      document.getElementById('initHot').innerText = `${baseVR} + 4W6`;
+    }
+
+    function updateCustomCombo() {
+      let attrs = getCurAttr();
+      let s = currentSelectedCustomSkill;
+      let attrKey = document.getElementById('customAttrSelect').value;
+
+      let skillRating = s.rating;
+      let attrVal = attrs[attrKey] || 0;
+      let wounds = getWounds();
+      let spec = isChecked('customSpecBonus') ? 2 : 0;
+
+      let analytic = (isChecked('analyticMind') && attrKey === 'LOG') ? 2 : 0;
+      let perceptiveBonus = (isChecked('perceptive') && s.key === 'wahrnehmung') ? 1 : 0;
+      let overdriveLog = (isChecked('overdrive') && attrKey === 'LOG') ? 1 : 0;
+      let pheromoneBonus = (isChecked('tailoredPheromones') && attrKey === 'CHA') ? 1 : 0;
+      let smartlinkBonus = (isChecked('smartlink') && s.key === 'pistolen') ? 2 : 0;
+
+      let total = Math.max(0, skillRating + attrVal - wounds + spec + analytic + perceptiveBonus + overdriveLog + pheromoneBonus + smartlinkBonus);
+
+      document.getElementById('customComboResult').innerHTML = `
+        <strong>Probe für ${s.name} (+ ${attrKey}):</strong> ${skillRating} (${s.name}) + ${attrVal} (${attrKey}) 
+        ${overdriveLog ? '+1 (Overdrive)' : ''} ${pheromoneBonus ? '+1 (Pheromone)' : ''} ${smartlinkBonus ? '+2 (Smartlink)' : ''} ${spec ? '+2 (Spec)' : ''} ${analytic ? '+2 (Analyt. Geist)' : ''} ${perceptiveBonus ? '+1 (Aufmerksamkeit)' : ''} - ${wounds} (Wunden) 
+        = <span class="pool-highlight" style="color:#00bfff;">${total} W6</span> 
+        <span style="color:#00ebd6; margin-left:15px;">⚡ Mit Edge: ${total + remainingEdge} W6</span>
+      `;
+    }
+
+    function updateSelectedAction() {
+      let idx = parseInt(document.getElementById('actionSelect').value || 0);
+      let act = matrixActions[idx];
+      let calc = calculateActionCalc(act.id);
+
+      let osCell = act.isIllegal 
+        ? `<div style="display:flex; align-items:center; gap:4px;">
+             <input type="number" id="selActionDefHits" value="1" min="1" max="10" style="width:45px; padding:2px;">
+             <button class="os-add-btn" onclick="addDefenseHitsToOS('selActionDefHits')">🚨 + OS</button>
+           </div>`
+        : `<span style="color:#aaa; font-size:0.8em;">Legal</span>`;
+
+      let tbody = document.getElementById('selectedActionTable');
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>${act.name}</strong> ${act.isIllegal ? '<span class="badge badge-illegal">Illegal</span>' : ''}<br><small style="color:#aaa;">${act.effect}</small></td>
+          <td>${calc.formula}</td>
+          <td class="limit-highlight">${calc.limitStr}</td>
+          <td class="pool-highlight">${calc.isAuto ? 'Keine Probe' : calc.pool + ' W6'}</td>
+          <td style="color:#00ebd6; font-weight:bold;">${calc.isAuto ? 'Keine Probe' : '⚡ ' + calc.edge + ' W6'}</td>
+          <td>${osCell}</td>
+        </tr>
+      `;
+    }
+
+    function renderInteractiveWorkflow() {
+      let type = document.getElementById('workflowSelect').value;
+      let display = document.getElementById('workflowDisplay');
+      display.innerHTML = '';
+
+      let steps = [];
+
+      if (type === 'stealth') {
+        let step1 = calculateActionCalc('mp');
+        let step2 = calculateActionCalc('hotf');
+        let step3 = calculateActionCalc('sc');
+
+        steps = [
+          { num: "Schritt 1", title: "Matrix-Wahrnehmung (Ziel entdecken)", desc: "Spürt verborgene Icons oder Schleicher-Gitter auf.", calc: step1 },
+          { num: "Schritt 2", title: "Eiliges Hacken / Hack on the Fly", desc: "Platziert lautlos eine Marke auf dem Ziel.", calc: step2 },
+          { num: "Schritt 3", title: "Befehl vortäuschen / Editieren", desc: "Aktion im Namen des Besitzers ausführen.", calc: step3 }
+        ];
+      } else if (type === 'combat') {
+        let step1 = calculateActionCalc('bf');
+        let step2 = calculateActionCalc('ds');
+        let step3 = calculateActionCalc('cp');
+
+        steps = [
+          { num: "Schritt 1", title: "Injektion / Brute Force", desc: "Platziert Marke mit Gewalt + verursacht Matrix-Schaden.", calc: step1 },
+          { num: "Schritt 2", title: "Datenpfeil / Data Spike", desc: "Direkter Angriff zur Zerstörung des Ziels.", calc: step2 },
+          { num: "Schritt 3", title: "Programm abstürzen lassen", desc: "Deaktiviert die gegnerische Firewall / Schutzprogramm.", calc: step3 }
+        ];
+      } else if (type === 'host') {
+        let step1 = calculateActionCalc('hotf');
+        let step2 = calculateActionCalc('eh');
+        let step3 = calculateActionCalc('ms');
+        let step4 = calculateActionCalc('db');
+        let step5 = calculateActionCalc('cf');
+        let step6 = calculateActionCalc('ef');
+
+        steps = [
+          { num: "Schritt 1", title: "Marke auf Host setzen (Hack on the Fly)", desc: "Ermöglicht den Zutritt zum Host-System.", calc: step1 },
+          { num: "Schritt 2", title: "Host betreten (Enter Host)", desc: "Betritt das Host-Gitter (Einfache Aktion).", calc: step2 },
+          { num: "Schritt 3", title: "Matrixsuche im Host", desc: "Lokalisieren der geschützten Datei im Host.", calc: step3 },
+          { num: "Schritt 4", title: "Datenbombe entschärfen", desc: "Entfernt die Falle von der Ziel-Datei.", calc: step4 },
+          { num: "Schritt 5", title: "Datei-Schutz aufheben (Crack File)", desc: "Bricht die Verschlüsselung der Datei.", calc: step5 },
+          { num: "Schritt 6", title: "Datei editieren / Kopieren", desc: "Datei herunterladen & kopieren.", calc: step6 }
+        ];
+      } else if (type === 'rigging') {
+        let step1 = calculateActionCalc('hotf');
+        let step2 = calculateActionCalc('jr');
+        let step3 = calculateActionCalc('cd');
+
+        steps = [
+          { num: "Schritt 1", title: "Marken platzieren (Hack on the Fly)", desc: "Erfordert bis zu 3 Marken für komplette Übernahme.", calc: step1 },
+          { num: "Schritt 2", title: "In Rigger-Gerät springen (Jump In)", desc: "Übernimmt die direkte Rigging-Steuerung.", calc: step2 },
+          { num: "Schritt 3", title: "Befehl erteilen / Steuern", desc: "Aktionen über das übernommene Fahrzeug ausführen.", calc: step3 }
+        ];
+      } else if (type === 'direct') {
+        let step1 = calculateActionCalc('hotf');
+        let step2 = calculateActionCalc('cd');
+
+        steps = [
+          { num: "Schritt 1", title: "Physisches Kabel einstecken (Data Tap / Datajack)", desc: "Umgeht Host-Gitter, Rauschen und Schutz-Icons. Proben erfolgen gegen nackte Gerätestufe.", calc: { isAuto: true, formula: "Physische Aktion", limitStr: "-", pool: 0, edge: 0 } },
+          { num: "Schritt 2", title: "Marke setzen via Direktverbindung (Hack on the Fly)", desc: "Setzt 1 Marke auf das Gerät UND automatisch auf den Master-Host!", calc: step1 },
+          { num: "Schritt 3", title: "Gerät steuern / Tür öffnen (Control Device)", desc: "Steuert das physische System ohne Host-Alarmierung.", calc: step2 }
+        ];
+      } else if (type === 'trace') {
+        let step1 = calculateActionCalc('mp');
+        let step2 = calculateActionCalc('hotf');
+        let step3 = calculateActionCalc('ti');
+
+        steps = [
+          { num: "Schritt 1", title: "Matrix-Wahrnehmung (Verstecktes Icon aufspüren)", desc: "Entdeckt auf Lautlos geschaltete Icons im Umkreis.", calc: step1 },
+          { num: "Schritt 2", title: "2 Marken setzen (Hack on the Fly)", desc: "Erfordert 2 Marken auf dem gegnerischen Deck/Persona.", calc: step2 },
+          { num: "Schritt 3", title: "Spur zurückverfolgen (Trace Icon)", desc: "Ermittelt die exakte physische Adresse / GPS des gegnerischen Deckers!", calc: step3 }
+        ];
+      } else if (type === 'abort') {
+        let step1 = calculateActionCalc('jo');
+        let step2 = calculateActionCalc('rd');
+
+        steps = [
+          { num: "Schritt 1", title: "Ausstöpseln erzwingen (Jack Out)", desc: "Bricht feindlichen Link-Lock auf und verhindert Dumpshock-Schaden.", calc: step1 },
+          { num: "Schritt 2", title: "Deck-Reboot durchführen (Reboot Device)", desc: "Löscht alle gesetzten Marken auf dir und setzt deinen Overwatch Score (OS) auf 0!", calc: step2 }
+        ];
+      }
+
+      steps.forEach((s, idx) => {
+        let div = document.createElement('div');
+        div.className = 'workflow-step';
+        let inputId = `wfDefHits_${idx}`;
+        let osButtonHtml = s.calc.isIllegal 
+          ? `<span style="margin-left:10px; display:inline-flex; align-items:center; gap:4px;">
+               <input type="number" id="${inputId}" value="1" min="1" max="10" style="width:40px; padding:1px; font-size:0.8em;">
+               <button class="os-add-btn" onclick="addDefenseHitsToOS('${inputId}')">🚨 + OS</button>
+             </span>`
+          : '';
+
+        div.innerHTML = `
+          <strong>${s.num}: ${s.title}</strong> – <small style="color:#aaa;">${s.desc}</small><br>
+          <span style="font-size:0.9em; color:#ddd;">Wurf: ${s.calc.formula} | Limit: <span class="limit-highlight">${s.calc.limitStr}</span> | Pool: <span class="pool-highlight">${s.calc.isAuto ? 'Keine Probe' : s.calc.pool + ' W6'}</span> (Edge: ⚡ ${s.calc.isAuto ? 'Keine Probe' : s.calc.edge + ' W6'}) ${osButtonHtml}</span>
+        `;
+        display.appendChild(div);
+      });
+    }
+
+    function filterActions(cat, btn) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      renderActionCards();
+    }
+
+    function renderActionCards() {
+      let container = document.getElementById('actionCardsContainer');
+      let searchVal = document.getElementById('actionSearchInput').value.toLowerCase();
+      container.innerHTML = '';
+
+      matrixActions.forEach(act => {
+        if (currentCategoryFilter !== 'all' && act.cat !== currentCategoryFilter) return;
+        if (searchVal && !act.name.toLowerCase().includes(searchVal) && !act.effect.toLowerCase().includes(searchVal)) return;
+
+        let calc = calculateActionCalc(act.id);
+        let badgeClass = act.actionType === 'Komplex' ? 'badge-complex' : (act.actionType === 'Einfach' ? 'badge-simple' : 'badge-var');
+        let limitBadgeClass = 'limit-badge-' + act.limit;
+        let cardLimitClass = 'action-card-limit-' + act.limit;
+
+        let card = document.createElement('div');
+        card.className = `action-card ${cardLimitClass}`;
+        card.innerHTML = `
+          <div class="action-card-header">
+            <span class="action-card-title">${act.name}</span>
+            <div>
+              <span class="badge ${limitBadgeClass}">${act.limit}</span>
+              <span class="badge ${badgeClass}">${act.actionType}</span>
+              ${act.isIllegal ? '<span class="badge badge-illegal">Illegal</span>' : ''}
+            </div>
+          </div>
+          <div class="action-card-body">
+            ${act.effect}<br>
+            <small style="color:#aaa;">Benötigte Marken: <strong>${act.marks}</strong></small>
+          </div>
+          <div class="action-card-probe">
+            <strong>Probe:</strong> ${calc.formula} vs. <em>${act.opposed}</em><br>
+            <strong>Pool:</strong> <span class="pool-highlight">${calc.isAuto ? 'Keine Probe' : calc.pool + ' W6'}</span> 
+            | <strong>Limit:</strong> <span class="limit-highlight">${calc.limitStr}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function updateAll() {
+      let silentBox = document.getElementById('runningSilentBox');
+      if (isChecked('runningSilent')) {
+        silentBox.classList.add('running-silent-active');
+      } else {
+        silentBox.classList.remove('running-silent-active');
+      }
+
+      renderConditionMonitors();
+      updateInitiative();
+      updateEdgeDisplay();
+      updateCustomCombo();
+      updateSelectedAction();
+      renderInteractiveWorkflow();
+      renderActionCards();
+      updateOSDisplay();
+    }
+
+    window.onload = function() {
+      initDatalists();
+      const savedDeck = localStorage.getItem("tealOS_savedDeckModel");
+      if (savedDeck && deckData[savedDeck]) {
+        document.getElementById("deckModelSelect").value = savedDeck;
+      }
+      changeDeckModel();
+    };
+  </script>
+</body>
+</html>
