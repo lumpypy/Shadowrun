@@ -1,1 +1,2 @@
-# Shadowrun
+# Shadowrun  
+For everyone playing a hacker, here is an interactive cheat sheet template. Feel free to modify, translate, and use it. I spent a few hours tinkering on it in cooperation with the all-knowing garbage dump, so it belongs to the world anyway. I can't guarantee that everything works or that data is properly backed up, but maybe it's a good foundation to keep tinkering or adapt for other classes. Have fun!
